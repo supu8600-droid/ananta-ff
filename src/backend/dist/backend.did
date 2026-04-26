@@ -1,0 +1,335 @@
+type WithdrawRequestPublic = 
+ record {
+   amount: int;
+   createdAt: Timestamp;
+   id: TxId;
+   status: TransactionStatus;
+   upiId: text;
+   userId: UserId;
+ };
+type WithdrawInput = 
+ record {
+   amount: int;
+   upiId: text;
+ };
+type WalletInfo = 
+ record {
+   balance: int;
+   transactions: vec Transaction;
+   userId: UserId;
+ };
+type UserId = principal;
+type User = 
+ record {
+   avatarUrl: text;
+   avgKills: float64;
+   badges: vec AchievementBadge;
+   gameUID: text;
+   id: UserId;
+   inGameName: text;
+   level: nat;
+   matchesPlayed: nat;
+   referralCode: text;
+   referredBy: opt UserId;
+   totalEarnings: int;
+   totalKills: nat;
+   winRate: float64;
+   wins: nat;
+   xp: nat;
+ };
+type TxId = nat;
+type TransactionType = 
+ variant {
+   Deposit;
+   EntryFee;
+   PerKillEarning;
+   Winnings;
+   Withdraw;
+ };
+type TransactionStatus = 
+ variant {
+   Approved;
+   Completed;
+   Failed;
+   Pending;
+   Rejected;
+ };
+type Transaction = 
+ record {
+   amount: int;
+   createdAt: Timestamp;
+   id: TxId;
+   note: text;
+   status: TransactionStatus;
+   txType: TransactionType;
+ };
+type TournamentStatus = 
+ variant {
+   Completed;
+   Live;
+   Upcoming;
+ };
+type TournamentInfo = 
+ record {
+   entryFee: int;
+   gameMode: GameMode;
+   id: TournamentId;
+   joinedCount: nat;
+   map: text;
+   matchStartTime: Timestamp;
+   perKillReward: int;
+   prizePool: int;
+   roomId: opt text;
+   roomPassword: opt text;
+   roomType: RoomType;
+   status: TournamentStatus;
+   title: text;
+   totalSlots: nat;
+ };
+type TournamentId = nat;
+type Timestamp = int;
+type TicketStatus = 
+ variant {
+   InProgress;
+   Open;
+   Resolved;
+ };
+type TicketId = nat;
+type SupportTicketPublic = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   id: TicketId;
+   status: TicketStatus;
+   subject: text;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type SubmitResultInput = 
+ record {
+   kills: nat;
+   placement: nat;
+   screenshotUrl: text;
+   tournamentId: TournamentId;
+ };
+type SpinResult = 
+ record {
+   prize: int;
+   spinAt: Timestamp;
+   userId: UserId;
+ };
+type SenderRole = 
+ variant {
+   Admin;
+   User;
+ };
+type SendMessageInput = 
+ record {
+   message: text;
+   ticketId: TicketId;
+ };
+type RoomType = 
+ variant {
+   Private;
+   Public;
+ };
+type RegisterInput = 
+ record {
+   avatarUrl: text;
+   gameUID: text;
+   inGameName: text;
+   referralCode: opt text;
+ };
+type ReferralStatus = 
+ variant {
+   Completed;
+   Pending;
+ };
+type ReferralPublic = 
+ record {
+   bonusAmount: int;
+   createdAt: Timestamp;
+   referredId: UserId;
+   referrerId: UserId;
+   status: ReferralStatus;
+ };
+type NotificationType = 
+ variant {
+   MatchReminder;
+   Promo;
+   ReferralBonus;
+   ResultUpdate;
+   WalletUpdate;
+ };
+type NotificationPublic = 
+ record {
+   createdAt: Timestamp;
+   id: NotifId;
+   isRead: bool;
+   message: text;
+   notifType: NotificationType;
+   userId: UserId;
+ };
+type NotifId = nat;
+type MatchResultPublic = 
+ record {
+   kills: nat;
+   placement: nat;
+   screenshotUrl: text;
+   submittedAt: Timestamp;
+   tournamentId: TournamentId;
+   userId: UserId;
+   winnings: int;
+ };
+type LeaderboardType = 
+ variant {
+   Earnings;
+   Kills;
+   Wins;
+ };
+type LeaderboardEntry = 
+ record {
+   avatarUrl: text;
+   earnings: int;
+   kills: nat;
+   rank: nat;
+   userId: UserId;
+   username: text;
+   wins: nat;
+ };
+type JoinedTournament = 
+ record {
+   gameUID: text;
+   inGameName: text;
+   joinedAt: Timestamp;
+   seatNumber: nat;
+   tournamentId: TournamentId;
+   userId: UserId;
+ };
+type JoinTournamentInput = 
+ record {
+   gameUID: text;
+   inGameName: text;
+   tournamentId: TournamentId;
+ };
+type GameMode = 
+ variant {
+   Duo;
+   Solo;
+   Squad;
+ };
+type DailyLoginPublic = 
+ record {
+   currentStreak: nat;
+   lastClaimDate: Timestamp;
+   totalRewardsClaimed: int;
+   userId: UserId;
+ };
+type CreateTournamentInput = 
+ record {
+   entryFee: int;
+   gameMode: GameMode;
+   map: text;
+   matchStartTime: Timestamp;
+   perKillReward: int;
+   prizePool: int;
+   roomType: RoomType;
+   title: text;
+   totalSlots: nat;
+ };
+type CreateTicketInput = 
+ record {
+   description: text;
+   subject: text;
+ };
+type CreatePromoInput = 
+ record {
+   bonusAmount: int;
+   bonusType: BonusType;
+   code: text;
+   expiresAt: Timestamp;
+ };
+type ChatMessage = 
+ record {
+   message: text;
+   senderId: UserId;
+   senderRole: SenderRole;
+   sentAt: Timestamp;
+   ticketId: TicketId;
+ };
+type BonusType = 
+ variant {
+   TournamentDiscount;
+   Wallet;
+ };
+type AdminPaymentConfig = 
+ record {
+   adminName: text;
+   instructions: text;
+   qrCodeUrl: text;
+   upiId: text;
+ };
+type AddMoneyRequestPublic = 
+ record {
+   amount: int;
+   createdAt: Timestamp;
+   id: TxId;
+   screenshotUrl: text;
+   status: TransactionStatus;
+   upiId: text;
+   userId: UserId;
+ };
+type AddMoneyInput = 
+ record {
+   amount: int;
+   screenshotUrl: text;
+   upiId: text;
+ };
+type AchievementBadge = 
+ record {
+   id: text;
+   name: text;
+   unlockedAt: Timestamp;
+ };
+service : {
+  approveAddMoney: (requestId: TxId) -> ();
+  approveWithdraw: (requestId: TxId) -> ();
+  claimDailyLogin: () -> (int);
+  createPromoCode: (input: CreatePromoInput) -> ();
+  createSupportTicket: (input: CreateTicketInput) -> (SupportTicketPublic);
+  createTournament: (input: CreateTournamentInput) -> (TournamentInfo);
+  getAddMoneyRequests: () -> (vec AddMoneyRequestPublic) query;
+  getAdminPaymentConfig: () -> (AdminPaymentConfig) query;
+  getAllTickets: () -> (vec SupportTicketPublic) query;
+  getDailyLoginStatus: () -> (opt DailyLoginPublic) query;
+  getLeaderboard: (lbType: LeaderboardType, limit: nat) ->
+   (vec LeaderboardEntry) query;
+  getMyJoinedTournaments: () -> (vec JoinedTournament) query;
+  getMyNotifications: () -> (vec NotificationPublic) query;
+  getMyProfile: () -> (opt User) query;
+  getMyReferrals: () -> (vec ReferralPublic) query;
+  getMyTickets: () -> (vec SupportTicketPublic) query;
+  getMyWallet: () -> (WalletInfo) query;
+  getSupportMessages: (ticketId: TicketId) -> (vec ChatMessage) query;
+  getTournament: (id: TournamentId) -> (opt TournamentInfo) query;
+  getUserProfile: (userId: UserId) -> (opt User) query;
+  getWithdrawRequests: () -> (vec WithdrawRequestPublic) query;
+  joinTournament: (input: JoinTournamentInput) -> (JoinedTournament);
+  listTournaments: () -> (vec TournamentInfo) query;
+  markAllNotificationsRead: () -> ();
+  markNotificationRead: (notifId: NotifId) -> ();
+  redeemPromoCode: (code: text) -> (int);
+  registerUser: (input: RegisterInput) -> (User);
+  rejectAddMoney: (requestId: TxId) -> ();
+  rejectWithdraw: (requestId: TxId) -> ();
+  requestAddMoney: (input: AddMoneyInput) -> (AddMoneyRequestPublic);
+  requestWithdraw: (input: WithdrawInput) -> (WithdrawRequestPublic);
+  sendSupportMessage: (input: SendMessageInput) -> (ChatMessage);
+  setAdminPaymentConfig: (config: AdminPaymentConfig) -> ();
+  setRoomDetails: (id: TournamentId, roomId: text, roomPassword: text) -> ();
+  spin: () -> (SpinResult);
+  submitMatchResult: (input: SubmitResultInput) -> (MatchResultPublic);
+  updateProfile: (gameUID: text, inGameName: text, avatarUrl: text) -> (bool);
+  updateTicketStatus: (ticketId: TicketId, status: TicketStatus) -> ();
+  updateTournamentStatus: (id: TournamentId, status: TournamentStatus) -> ();
+}

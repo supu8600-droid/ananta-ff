@@ -1,0 +1,289 @@
+// Version: 1.0.0
+type AchievementBadge__603317777 =
+  {id : Text; name : Text; unlockedAt : Timestamp__136757503};
+type AddMoneyRequest__407298523 =
+  {
+    amount : Int;
+    createdAt : Timestamp__600497786;
+    id : TxId__470162386;
+    screenshotUrl : Text;
+    var status : TransactionStatus__52851611;
+    upiId : Text;
+    userId : UserId__74810557
+  };
+type AdminPaymentConfig__1049016939 =
+  {adminName : Text; instructions : Text; qrCodeUrl : Text; upiId : Text};
+type BonusType__637408409 = {#TournamentDiscount; #Wallet};
+type ChatMessage__599057001 =
+  {
+    message : Text;
+    senderId : UserId__959990074;
+    senderRole : SenderRole__764436890;
+    sentAt : Timestamp__76654774;
+    ticketId : TicketId__10065788
+  };
+type DailyLogin__526272737 =
+  {
+    var currentStreak : Nat;
+    var lastClaimDate : Timestamp__214855143;
+    var totalRewardsClaimed : Int;
+    userId : UserId__565993634
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type GameMode__908931417 = {#Duo; #Solo; #Squad};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JoinedTournament__918755012 =
+  {
+    gameUID : Text;
+    inGameName : Text;
+    joinedAt : Timestamp__650092736;
+    seatNumber : Nat;
+    tournamentId : TournamentId__483906433;
+    userId : UserId__975121871
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MatchResult__823745417 =
+  {
+    var kills : Nat;
+    var placement : Nat;
+    var screenshotUrl : Text;
+    submittedAt : Timestamp__650092736;
+    tournamentId : TournamentId__483906433;
+    userId : UserId__975121871;
+    var winnings : Int
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NotifId__369148293 = NotifId__548738763;
+type NotifId__548738763 = Nat;
+type NotificationType__185411214 =
+  {#MatchReminder; #Promo; #ReferralBonus; #ResultUpdate; #WalletUpdate};
+type Notification__766161334 =
+  {
+    createdAt : Timestamp__184564705;
+    id : NotifId__369148293;
+    var isRead : Bool;
+    message : Text;
+    notifType : NotificationType__185411214;
+    userId : UserId__141919125
+  };
+type PromoCode__1057384472 =
+  {
+    bonusAmount : Int;
+    bonusType : BonusType__637408409;
+    code : Text;
+    expiresAt : Timestamp__214855143;
+    var usedBy : [UserId__565993634]
+  };
+type ReferralStatus__1017026020 = {#Completed; #Pending};
+type Referral__993888009 =
+  {
+    bonusAmount : Int;
+    createdAt : Timestamp__644612830;
+    referredId : UserId__386065456;
+    referrerId : UserId__386065456;
+    var status : ReferralStatus__1017026020
+  };
+type RoomType__211364653 = {#Private; #Public};
+type SenderRole__764436890 = {#Admin; #User};
+type SpinResult__696728379 =
+  {prize : Int; spinAt : Timestamp__214855143; userId : UserId__565993634};
+type SupportTicket__460240397 =
+  {
+    createdAt : Timestamp__76654774;
+    description : Text;
+    id : TicketId__10065788;
+    var status : TicketStatus__840122062;
+    subject : Text;
+    var updatedAt : Timestamp__76654774;
+    userId : UserId__959990074
+  };
+type TicketId__10065788 = TicketId__224230191;
+type TicketId__224230191 = Nat;
+type TicketStatus__840122062 = {#InProgress; #Open; #Resolved};
+type Timestamp__136757503 = Timestamp__301639476;
+type Timestamp__184564705 = Timestamp__301639476;
+type Timestamp__214855143 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__600497786 = Timestamp__301639476;
+type Timestamp__644612830 = Timestamp__301639476;
+type Timestamp__650092736 = Timestamp__301639476;
+type Timestamp__76654774 = Timestamp__301639476;
+type TournamentId__389260004 = Nat;
+type TournamentId__483906433 = TournamentId__389260004;
+type TournamentStatus__62935982 = {#Completed; #Live; #Upcoming};
+type Tournament__797188792 =
+  {
+    entryFee : Int;
+    gameMode : GameMode__908931417;
+    id : TournamentId__483906433;
+    var joinedCount : Nat;
+    map : Text;
+    matchStartTime : Timestamp__650092736;
+    perKillReward : Int;
+    prizePool : Int;
+    var roomId : ?Text;
+    var roomPassword : ?Text;
+    roomType : RoomType__211364653;
+    var status : TournamentStatus__62935982;
+    title : Text;
+    totalSlots : Nat
+  };
+type TransactionStatus__52851611 =
+  {#Approved; #Completed; #Failed; #Pending; #Rejected};
+type TransactionType__907911643 =
+  {#Deposit; #EntryFee; #PerKillEarning; #Winnings; #Withdraw};
+type Transaction__15087323 =
+  {
+    amount : Int;
+    createdAt : Timestamp__600497786;
+    id : TxId__470162386;
+    note : Text;
+    status : TransactionStatus__52851611;
+    txType : TransactionType__907911643
+  };
+type TxId__470162386 = TxId__592716307;
+type TxId__592716307 = Nat;
+type UserId__141919125 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__315772724 = UserId__158757552;
+type UserId__386065456 = UserId__158757552;
+type UserId__565993634 = UserId__158757552;
+type UserId__74810557 = UserId__158757552;
+type UserId__959990074 = UserId__158757552;
+type UserId__975121871 = UserId__158757552;
+type UserInternal__973825871 =
+  {
+    var avatarUrl : Text;
+    var avgKills : Float;
+    var badges : [AchievementBadge__603317777];
+    var gameUID : Text;
+    id : UserId__315772724;
+    var inGameName : Text;
+    var level : Nat;
+    var matchesPlayed : Nat;
+    referralCode : Text;
+    var referredBy : ?UserId__315772724;
+    var totalEarnings : Int;
+    var totalKills : Nat;
+    var winRate : Float;
+    var wins : Nat;
+    var xp : Nat
+  };
+type WithdrawRequest__106871691 =
+  {
+    amount : Int;
+    createdAt : Timestamp__600497786;
+    id : TxId__470162386;
+    var status : TransactionStatus__52851611;
+    upiId : Text;
+    userId : UserId__74810557
+  };
+actor {
+  stable addMoneyRequests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AddMoneyRequest__407298523]];
+      var elementIndex : Nat__490723111
+    };
+  stable adminPaymentConfig : [var AdminPaymentConfig__1049016939];
+  stable chatMessages :
+    {
+      var root :
+        Node__46230540<TicketId__224230191,
+                        List__415060402<ChatMessage__599057001>>;
+      var size : Nat__490723111
+    };
+  stable dailyLogins :
+    {
+      var root : Node__46230540<UserId__158757552, DailyLogin__526272737>;
+      var size : Nat__490723111
+    };
+  stable matchResults :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MatchResult__823745417]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextNotifId : [var Nat];
+  stable nextTicketId : [var Nat];
+  stable nextTournamentId : [var Nat];
+  stable nextTxId : [var Nat];
+  stable nextUserId : [var Nat];
+  stable notifications :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<Notification__766161334>>;
+      var size : Nat__490723111
+    };
+  stable promoCodes :
+    {
+      var root : Node__46230540<Text, PromoCode__1057384472>;
+      var size : Nat__490723111
+    };
+  stable referrals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Referral__993888009]];
+      var elementIndex : Nat__490723111
+    };
+  stable spinResults :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SpinResult__696728379]];
+      var elementIndex : Nat__490723111
+    };
+  stable supportTickets :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SupportTicket__460240397]];
+      var elementIndex : Nat__490723111
+    };
+  stable tournamentJoins :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?JoinedTournament__918755012]];
+      var elementIndex : Nat__490723111
+    };
+  stable tournaments :
+    {
+      var root :
+        Node__46230540<TournamentId__389260004, Tournament__797188792>;
+      var size : Nat__490723111
+    };
+  stable txHistory :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<Transaction__15087323>>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__158757552, UserInternal__973825871>;
+      var size : Nat__490723111
+    };
+  stable walletBalances :
+    {
+      var root : Node__46230540<UserId__158757552, Int>;
+      var size : Nat__490723111
+    };
+  stable withdrawRequests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WithdrawRequest__106871691]];
+      var elementIndex : Nat__490723111
+    }
+};

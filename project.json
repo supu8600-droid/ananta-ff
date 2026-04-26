@@ -1,0 +1,29 @@
+{
+  "overview": "ANANTA FF is India's ultimate esports tournament mobile app — a dark neon platform where players join free fire tournaments, track live matches, manage their wallet, climb leaderboards, and earn real rewards.",
+  "features": [
+    "Dark neon UI with neon glow buttons, animations, and premium mobile design",
+    "Live tournament cards with entry fee, prize pool, per kill reward, slot counts, and countdown timers",
+    "Full join flow: wallet check, seat selection grid, player details form, success screen",
+    "Smart wallet: add money, withdraw via UPI, full transaction history",
+    "Post-match result submission with screenshot upload and auto winning calculation",
+    "Global leaderboard ranked by earnings, kills, and wins",
+    "Profile with match stats: kills, earnings, win rate, XP level system",
+    "Daily login rewards, Spin & Win, promo codes, achievement badges",
+    "Anti-cheat: mandatory screenshots, duplicate detection, suspicious activity flagging",
+    "Referral system, notifications center, live support chat and ticket system"
+  ],
+  "category": "gaming",
+  "tags": [
+    "esports",
+    "gaming",
+    "tournament",
+    "free-fire",
+    "india",
+    "dark-theme",
+    "neon",
+    "mobile",
+    "wallet",
+    "leaderboard"
+  ],
+  "last_updated": "2026-04-26T09:23:37.974Z"
+}
